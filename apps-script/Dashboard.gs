@@ -279,6 +279,8 @@ function writeUtmSheet_() {
     ['Reddit', 'reddit', 'community', 'r_seoul'],
     ['카카오톡 오픈채팅', 'kakao', 'community', 'openchat'],
     ['이메일·인터뷰 요청', 'email', 'email', 'interview_request'],
+    ['페이스북 페이지 프로필 링크', 'facebook', 'social', 'bio'],
+    ['페이스북 페이지 게시물·스토리', 'facebook', 'social', 'cardnews_2026_11'],
   ];
   sh.getRange(5, 1, rows.length, 4).setValues(rows);
   const f = [];
