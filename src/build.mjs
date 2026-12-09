@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { images, price, whyUs, pledges, journey, services, redirects, visitTypes, nhisOptions, languages } from './data.mjs';
+import { images, price, whyUs, pledges, journey, services, redirects, visitTypes, nhisOptions, languages, faq, faqFallback } from './data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 // 파일 내용이 바뀌면 ?v= 값도 바뀌어서, 방문자 브라우저가 예전 파일을 쓰지 않게 함
@@ -86,7 +86,7 @@ const footer = (b) => {
       </div>
     </div>
     <div class="mt-12 pt-7 border-t border-background-50/15">
-      <p class="max-w-3xl text-[11px] leading-relaxed text-background-400">Care Bridge coordinates non-clinical support. Diagnosis, treatment and medical decisions remain with licensed healthcare providers. Services are subject to availability. We use Google Analytics to understand how visitors use this site; the details you send in an enquiry are never shared with it.</p>
+      <p class="max-w-3xl text-[11px] leading-relaxed text-background-400">Care Bridge coordinates non-clinical support. Diagnosis, treatment and medical decisions remain with licensed healthcare providers. Services are subject to availability. We use Google Analytics to understand how visitors use this site; the details you send in an enquiry are never shared with it. The question helper answers from a fixed list and does not send what you type anywhere.</p>
       <div class="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <p class="text-[11px] tracking-[0.1em] text-background-400">© 2026 Care Bridge. Seoul, Republic of Korea.</p>
         <p class="text-[10px] tracking-[0.22em] uppercase text-background-500">0% hospital commission · Price shown upfront</p>
@@ -123,6 +123,8 @@ ${footer(b)}
 <script src="${b}assets/config.js?v=${ver('assets/config.js')}"></script>
 <script src="${b}assets/analytics.js?v=${ver('assets/analytics.js')}"></script>
 <script src="${b}assets/site.js?v=${ver('assets/site.js')}"></script>
+<script>window.CB_FAQ = ${JSON.stringify({ items: faq, fallback: faqFallback, form: home(b, '#consultation') })};</script>
+<script src="${b}assets/chat.js?v=${ver('assets/chat.js')}"></script>
 </body>
 </html>
 `;

@@ -172,7 +172,30 @@ async def main():
         await pg.evaluate("document.addEventListener('click',e=>e.preventDefault(),{once:true})")
         await pg.click('#services-menu ul a >> nth=0'); await pg.wait_for_timeout(200)
         check(any(e[0]=='service_menu_click' for e in await ev()),'service menu click tracked')
-        txt=await pg.text_content('footer'); check('Google Analytics' in txt,'footer discloses analytics use')
+        # 챗봇: 버튼 질문·직접 입력 모두 답하고, 입력한 글은 통계에 안 남김
+        for path in ['/','/services/documents-insurance/']:
+            await pg.goto(BASE+path); await pg.wait_for_timeout(200)
+            check(await pg.is_visible('#cb-chat-open') and not await pg.is_visible('#cb-chat-panel'),f'{path}: chat button shown, panel closed')
+        await pg.click('#cb-chat-open'); await pg.wait_for_timeout(200)
+        check(await pg.is_visible('#cb-chat-panel'),'chat opens')
+        chips=await pg.eval_on_selector_all('[data-chat-chip]','els=>els.length'); check(chips==8,'8 quick questions offered')
+        await pg.click('[data-chat-chip="price"]'); await pg.wait_for_timeout(100)
+        last=lambda: pg.evaluate("[...document.querySelectorAll('[data-chat-msg=bot]')].pop().textContent")
+        check('₩60,000' in await last() and '₩240,000' in await last(),'price question answered')
+        await pg.fill('#cb-chat-input','제 건강보험 적용되나요?'); await pg.press('#cb-chat-input','Enter'); await pg.wait_for_timeout(100)
+        check('National Health Insurance applied' in await last(),'typed Korean question about insurance answered')
+        await pg.fill('#cb-chat-input','Do you speak Vietnamese?'); await pg.press('#cb-chat-input','Enter'); await pg.wait_for_timeout(100)
+        check('licensed nurse' in await last(),'typed language question answered')
+        await pg.fill('#cb-chat-input','qwerty zzz'); await pg.press('#cb-chat-input','Enter'); await pg.wait_for_timeout(100)
+        check('12 hours' in await last() and await pg.eval_on_selector_all('[data-chat-form-link]','e=>e.length')>=1,'unknown question falls back to the request form')
+        evs=await ev(); cq=[e[1] for e in evs if e[0]=='chat_question']
+        check(any(e[0]=='chat_open' for e in evs) and len(cq)==4 and [c['topic'] for c in cq]==['price','nhis','nurse','unmatched'],'chat open + topics tracked (%s)'%[c['topic'] for c in cq])
+        check('건강보험' not in _j2.dumps(evs) and 'qwerty' not in _j2.dumps(evs) and 'Vietnamese' not in _j2.dumps(evs),'typed chat text never sent to analytics')
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(100)
+        check(not await pg.is_visible('#cb-chat-panel'),'chat closes with Escape')
+        await pg.click('#cb-chat-open'); await pg.click('[data-chat-chip="book"]'); await pg.click('[data-chat-form-link] >> nth=-1'); await pg.wait_for_timeout(600)
+        check('#consultation' in pg.url,'chat "Request a nurse" goes to the form (%s)'%pg.url.replace(BASE,''))
+        txt=await pg.text_content('footer'); check('Google Analytics' in txt and 'does not send what you type' in txt,'footer discloses analytics use and chat privacy')
         await b.close()
     import pathlib
     cn=pathlib.Path(__file__).resolve().parent.parent/'docs'/'CNAME'

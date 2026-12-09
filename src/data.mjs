@@ -126,3 +126,25 @@ export const visitTypes = [
 export const nhisOptions = ['Yes, through work', 'Yes, on my own', 'Not yet', 'Not sure'];
 
 export const languages = ['English', '中文', '日本語', 'Tiếng Việt'];
+
+// 챗봇(자주 묻는 질문) — 사이트 안에서만 답하고, 입력한 글은 어디에도 보내지 않습니다.
+// keys: 방문자가 쓴 글에 이 단어가 있으면 이 답을 보여 줍니다 (영어·한국어).
+export const faq = [
+  { id: 'price', q: 'How much does it cost?', keys: ['price', 'cost', 'fee', 'how much', 'expensive', 'pay', '₩', 'won', '가격', '얼마', '비용'],
+    a: 'Nurse accompaniment is ₩60,000 per hour. A typical 4-hour hospital visit is ₩240,000. Documents and insurance claims are ₩30,000 per request. We confirm the price with you before anything is booked.' },
+  { id: 'nhis', q: 'Does my health insurance still apply?', keys: ['insurance', 'nhis', 'health insurance', 'covered', 'coverage', '건강보험', '보험'],
+    a: 'Yes. You pay the hospital the same as any insured patient in Korea, with your National Health Insurance applied. Our fee is separate, and we take no commission from hospitals.' },
+  { id: 'nurse', q: 'Who comes with me?', keys: ['nurse', 'who', 'language', 'interpret', 'translat', 'english', 'chinese', 'japanese', 'vietnam', '中文', '日本', 'tiếng', '간호사', '통역', '언어'],
+    a: 'A licensed nurse who speaks your language: English, Chinese, Japanese or Vietnamese. They stay with you from registration to the pharmacy and interpret what the doctor explains.' },
+  { id: 'visits', q: 'What kind of visits do you help with?', keys: ['surgery', 'cancer', 'test', 'result', 'operation', 'hospital stay', 'admission', 'check', '수술', '암', '검사', '입원'],
+    a: 'Visits that are too important to get wrong: surgery, cancer care, detailed tests or test results, and hospital stays.' },
+  { id: 'hospital', q: 'Can you recommend a hospital?', keys: ['hospital', 'recommend', 'which', 'doctor', 'clinic', 'department', '병원', '추천'],
+    a: 'Yes. We recommend the hospital and department that fit your condition and explain why. We take no commission from any hospital, so the recommendation follows your needs. We also book the appointment for you.' },
+  { id: 'documents', q: 'Can you help with documents and claims?', keys: ['document', 'certificate', 'claim', 'receipt', 'record', 'paper', '서류', '진단서', '청구'],
+    a: 'Yes. We request diagnosis certificates, receipts and records from the hospital, in English where available, and help you file claims with your private insurer.' },
+  { id: 'book', q: 'How do I book?', keys: ['book', 'request', 'apply', 'reserve', 'start', 'contact', 'sign up', '신청', '예약', '문의'],
+    a: 'Fill in four short fields: name, email, phone and visit date. We reply within 12 hours with a suggested plan and the price.', action: 'form' },
+  { id: 'advice', q: 'Do you give medical advice?', keys: ['advice', 'diagnos', 'treat', 'medicine', 'prescri', '진료 상담', '처방'],
+    a: 'No. We provide non-clinical support. Diagnosis and treatment decisions stay with your doctors; we help you understand and ask what you need.' },
+];
+export const faqFallback = 'I am not sure about that one. Leave your question in the request form and we will reply within 12 hours.';
