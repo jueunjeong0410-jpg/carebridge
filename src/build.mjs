@@ -347,7 +347,7 @@ const detailBody = (b, s) => `
 // ───────────────────────── 쓰기 ─────────────────────────
 const out = (rel, html) => { const p = join(root, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, html); console.log('wrote', rel); };
 
-out('index.html', page({ b: './', title: 'Care Bridge | Multilingual Nurse Accompaniment in Seoul, Korea', description: 'For foreign residents in Korea with National Health Insurance facing surgery, cancer care or detailed tests. Hospital matching, a licensed nurse who speaks your language, documents and insurance claims. ₩60,000 per hour.', body: homeBody('./') }));
+out('index.html', page({ b: './', title: 'Care Bridge | Multilingual Nurse Accompaniment in Seoul, Korea', description: 'For foreign residents in Korea with National Health Insurance facing surgery, cancer care or detailed tests. Hospital matching, a licensed nurse who speaks your language, documents and insurance claims. ₩80,000 per hour.', body: homeBody('./') }));
 out('services/index.html', page({ b: '../', title: 'Our services | Care Bridge Nurse Accompaniment, Seoul', description: 'Hospital matching and booking, nurse accompaniment in your language, and documents and insurance claims for foreign residents in Korea.', body: servicesBody('../') }));
 for (const s of services) {
   out(`services/${s.slug}/index.html`, page({ b: '../../', title: `${s.title} | Care Bridge Nurse Accompaniment, Seoul`, description: s.summary, body: detailBody('../../', s) }));

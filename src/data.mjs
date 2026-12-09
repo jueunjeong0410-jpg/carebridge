@@ -10,9 +10,9 @@ export const images = {
 
 // 가격 — 홈·서비스 페이지·신청서에 같은 값이 나오도록 한 곳에서 관리
 export const price = {
-  hourly: '₩60,000',
+  hourly: '₩80,000',
   hourlyLabel: 'per hour',
-  example: '₩240,000',
+  example: '₩320,000',
   exampleLabel: 'for a typical 4-hour hospital visit',
   documents: '₩30,000',
   documentsLabel: 'per document or claim request',
@@ -33,10 +33,10 @@ export const whyUs = [
   {
     icon: 'ri-price-tag-3-line',
     title: 'Price shown upfront',
-    text: '₩60,000 per hour, shown before you book. The hospital bill stays the same as for any Korean patient.',
+    text: '₩80,000 per hour, shown before you book. The hospital bill stays the same as for any Korean patient.',
   },
 ];
-export const pledges = ['0% hospital commission', '₩60,000 per hour, shown upfront', 'Your health insurance still applies'];
+export const pledges = ['0% hospital commission', '₩80,000 per hour, shown upfront', 'Your health insurance still applies'];
 
 export const journey = [
   { number: '01', title: 'Tell us', text: 'Share your visit date and what the visit is for. Four short fields.', icon: 'ri-chat-voice-line' },
@@ -131,7 +131,7 @@ export const languages = ['English', '中文', '日本語', 'Tiếng Việt'];
 // keys: 방문자가 쓴 글에 이 단어가 있으면 이 답을 보여 줍니다 (영어·한국어).
 export const faq = [
   { id: 'price', q: 'How much does it cost?', keys: ['price', 'cost', 'fee', 'how much', 'expensive', 'pay', '₩', 'won', '가격', '얼마', '비용'],
-    a: 'Nurse accompaniment is ₩60,000 per hour. A typical 4-hour hospital visit is ₩240,000. Documents and insurance claims are ₩30,000 per request. We confirm the price with you before anything is booked.' },
+    a: 'Nurse accompaniment is ₩80,000 per hour. A typical 4-hour hospital visit is ₩320,000. Documents and insurance claims are ₩30,000 per request. We confirm the price with you before anything is booked.' },
   { id: 'nhis', q: 'Does my health insurance still apply?', keys: ['insurance', 'nhis', 'health insurance', 'covered', 'coverage', '건강보험', '보험'],
     a: 'Yes. You pay the hospital the same as any insured patient in Korea, with your National Health Insurance applied. Our fee is separate, and we take no commission from hospitals.' },
   { id: 'nurse', q: 'Who comes with me?', keys: ['nurse', 'who', 'language', 'interpret', 'translat', 'english', 'chinese', 'japanese', 'vietnam', '中文', '日本', 'tiếng', '간호사', '통역', '언어'],

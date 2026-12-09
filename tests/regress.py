@@ -34,16 +34,18 @@ async def main():
             check(all(x.startswith('https://images.unsplash.com/photo-') for x in srcs) and srcs, f'photos {path}: {len(srcs)} from Unsplash, none from readdy')
             hidden=await pg.evaluate("[...document.images].filter(i=>i.getAttribute('src')&&!i.getAttribute('src').includes('assets/')).every(i=>i.style.visibility==='hidden')")
             check(hidden, f'photos {path}: blocked images are hidden, not shown broken')
-        expect={'/services/medical-coordination/':['hospital and department that fit','referral letter','cost guide','No commission' if False else 'no commission','₩60,000'],
-                '/services/personal-accompaniment/':['licensed nurse','English, Chinese, Japanese or Vietnamese','On-the-spot interpretation','written summary','₩240,000'],
+        expect={'/services/medical-coordination/':['hospital and department that fit','referral letter','cost guide','No commission' if False else 'no commission','₩80,000'],
+                '/services/personal-accompaniment/':['licensed nurse','English, Chinese, Japanese or Vietnamese','On-the-spot interpretation','written summary','₩320,000'],
                 '/services/documents-insurance/':['diagnosis certificates','private insurer','English documents','₩30,000'],
-                '/services/':['Visits we accompany','Surgery','Cancer care','Korean National Health Insurance','₩60,000','0% hospital commission'],
-                '/':['For foreign residents with Korean National Health Insurance','Surgery or cancer care in Korea?','speaks your language','₩60,000','per hour','₩240,000','Why Care Bridge?','0% hospital commission','Your health insurance still applies','How it works','Four short fields']}
+                '/services/':['Visits we accompany','Surgery','Cancer care','Korean National Health Insurance','₩80,000','0% hospital commission'],
+                '/':['For foreign residents with Korean National Health Insurance','Surgery or cancer care in Korea?','speaks your language','₩80,000','per hour','₩320,000','Why Care Bridge?','0% hospital commission','Your health insurance still applies','How it works','Four short fields']}
         for path,phr in expect.items():
             await pg.goto(BASE+path); t=await pg.text_content('main')
             miss=[x for x in phr if x not in t]; check(not miss, f'content {path} {miss or "ok"}')
         await pg.goto(BASE+'/')
         order=await pg.evaluate("[...document.querySelectorAll('main > section')].map(s=>s.id).filter(Boolean)")
+        for old in ['₩60,000','₩240,000']:
+            check(old not in t, f'old price {old} gone from home')
         check(order==['top','services','why','journey','pricing','consultation'],'home is short: hero, services, why, how, pricing, form (%s)'%order)
         t=await pg.text_content('main')
         for gone in ['Guests who have walked this way','Eleanor W.','Airport pick-up','A seamless stay','Travel dates','Country of residence','aesthetic','cosmetic']:
@@ -80,7 +82,7 @@ async def main():
         nh=await pg.eval_on_selector_all('input[name=nhis]','os=>os.map(o=>o.value)')
         check(len(nh)==4 and 'Yes, through work' in nh,'NHIS question offered (optional)')
         ftxt=await pg.text_content('#consultation')
-        check('₩60,000' in ftxt and 'per hour' in ftxt,'price shown next to the form')
+        check('₩80,000' in ftxt and 'per hour' in ftxt,'price shown next to the form')
         body=await pg.text_content('body')
         check('12 hours' in body,'reply wording: within 12 hours')
         await pg.fill('#cb-name','Jane'); await pg.fill('#cb-email','jane@example.com')
@@ -181,7 +183,7 @@ async def main():
         chips=await pg.eval_on_selector_all('[data-chat-chip]','els=>els.length'); check(chips==8,'8 quick questions offered')
         await pg.click('[data-chat-chip="price"]'); await pg.wait_for_timeout(100)
         last=lambda: pg.evaluate("[...document.querySelectorAll('[data-chat-msg=bot]')].pop().textContent")
-        check('₩60,000' in await last() and '₩240,000' in await last(),'price question answered')
+        check('₩80,000' in await last() and '₩320,000' in await last(),'price question answered')
         await pg.fill('#cb-chat-input','제 건강보험 적용되나요?'); await pg.press('#cb-chat-input','Enter'); await pg.wait_for_timeout(100)
         check('National Health Insurance applied' in await last(),'typed Korean question about insurance answered')
         await pg.fill('#cb-chat-input','Do you speak Vietnamese?'); await pg.press('#cb-chat-input','Enter'); await pg.wait_for_timeout(100)
