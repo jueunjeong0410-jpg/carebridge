@@ -118,7 +118,7 @@
           body: JSON.stringify({
             topic: topic,
             title: 'CareBridge 새 상담 문의',
-            message: '병원 방문 희망일: ' + (visitDate || '-') + '\n방문 유형: ' + (service || '선택 안 함') + '\n자세한 내용은 메일함 또는 문의 시트를 확인하세요.',
+            message: '병원 방문 희망일: ' + (visitDate || '-') + '\n진료 종류: ' + (service || '선택 안 함') + '\n자세한 내용은 메일함 또는 문의 시트를 확인하세요.',
             tags: ['bellhop_bell'],
             priority: 4
           })
@@ -153,11 +153,16 @@
       if (!endpoint) { showError('Consultation requests are not connected yet. Please try again shortly.'); return; }
 
       var body = new URLSearchParams();
-      // 같은 이름 칸(동행 유형 체크박스 여러 개)은 쉼표로 묶어 한 칸으로 보냄
-      var services = data.getAll('service').join(', ');
-      data.forEach(function (v, k) { if (k !== 'contact_alt' && k !== 'service' && typeof v === 'string') body.append(k, v); });
-      body.append('service', services);
+      ['name', 'email', 'phone', 'visit_date', 'service'].forEach(function (k) { body.append(k, String(data.get(k) || '').trim()); });
+      // 건강보험·언어 선택은 문의 내용 맨 앞에 붙여서 보냄 (접수 서버는 그대로)
+      var nhis = String(data.get('nhis') || ''), lang = String(data.get('language') || '');
+      var extra = [];
+      if (nhis) extra.push('National Health Insurance: ' + nhis);
+      if (lang) extra.push('Language: ' + lang);
+      var msg = String(data.get('message') || '').trim();
+      body.append('message', extra.concat(msg ? [msg] : []).join('\n'));
       body.append('page', location.href);
+      var services = String(data.get('service') || '');
 
       setSending(true);
       // Content-Type을 지정하지 않으면(= 단순 요청) Apps Script로 CORS 문제 없이 전송됩니다.
@@ -170,8 +175,8 @@
             return;
           }
           notifyPhone(services, data.get('visit_date'));
-          // 통계: 문의 접수 완료(전환). 개인정보 없이 동행 유형 개수만 보냄
-          if (window.cbTrack) window.cbTrack('generate_lead', { form_name: 'consultation', service_count: data.getAll('service').length, has_travel_dates: data.get('travel_dates') ? 'yes' : 'no' });
+          // 통계: 문의 접수 완료(전환). 개인정보 없이 진료 종류·건강보험 선택값만 보냄
+          if (window.cbTrack) window.cbTrack('generate_lead', { form_name: 'consultation', visit_type: services || 'not_given', nhis: nhis || 'not_given' });
           showSuccess();
         })
         .catch(function () { showError('We could not send your request. Please check your connection and try again.'); })
